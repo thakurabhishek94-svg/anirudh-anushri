@@ -453,7 +453,7 @@ window.WEDDING = {
     {id:"wedding",en:"Wedding Ceremony",mr:"शुभविवाह सोहळा",enDate:"Dates Coming Soon",mrDate:"तारखा लवकरच जाहीर होतील",enNote:"A sacred union, a royal beginning, an eternal bond.",mrNote:"पवित्र मिलन, शाही सुरुवात आणि अतूट नाते.",pending:true,tone:"green"}
   ],
   venues:{
-    engagement:{en:"Hotel Silver Oak, Shendra MIDC",mr:"हॉटेल सिल्व्हर ओक, शेंद्रा एमआयडीसी",map:"https://share.google/5xPN2mgB32bv7BKcp"}
+    engagement:{en:"Hotel Silver Oak, Shendra MIDC",mr:"हॉटेल सिल्व्हर ओक, शेंद्रा एमआयडीसी",map:"https://www.google.com/maps/dir/?api=1&destination=Hotel+Silver+Oak%2C+Plot+No.+X-34%2C+Shendra+Five+Star+MIDC%2C+Kubhephal%2C+Maharashtra+431154%2C+India"}
   },
   contacts:[
     {id:"pradip",en:"Pradip Thakur",mr:"प्रदीप ठाकूर",enFamily:"Groom’s family",mrFamily:"वर पक्ष",phone:"917385293141",display:"+91 73852 93141"},
@@ -506,12 +506,12 @@ window.WEDDING = {
       if(e.time)card.append(node("p","event-time",localized(e,"enTime","mrTime")));
       card.append(node("p","venue-name",venue[lang]));
       const actions=node("div","event-actions");
-      actions.append(link(tr("directions"),venue.map,"button primary"),makeButton(tr("calendar"),"button outline",()=>calendar(e)));
+      actions.append(link(tr("directions"),venue.map,"button primary",false),makeButton(tr("calendar"),"button outline",()=>calendar(e)));
       card.append(actions);return card;
     }));
     $("venue-list").replaceChildren(...Object.entries(data.venues).map(([id,venue])=>{
       const card=node("article","venue-card reveal");
-      card.append(node("p","eyebrow",tr(id==="engagement"?"venueEngagement":"venueWedding")),node("h3","",venue[lang]),link(tr("directions"),venue.map));
+      card.append(node("p","eyebrow",tr(id==="engagement"?"venueEngagement":"venueWedding")),node("h3","",venue[lang]),link(tr("directions"),venue.map,"button outline",false));
       return card;
     }));
   }
